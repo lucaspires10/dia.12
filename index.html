@@ -2,24 +2,37 @@
   <head>
     <title>🖩Tabuada do 1 ao 10.🖩</title>
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js"></script>
+    <!--<script src="script.js"></script>-->
   </head>
   <body>
-    <main class="wrap">
-      <h1>✏️ Gerador de Tabuada</h1>
-      <p class="desc">
+    <main class="quadrado">
+      <h1>✏️ Gerador de Tabuada✏️</h1>
+      <p class="resumo">
         Digite um número e o JavaScript monta a tabuada usando repetição com
         <b>for</b>.
       </p>
-      <div class="controls">
-        <input id="numero" type="number" placeholder="Ex: 7" /><button
+      <div class="controles">
+        <input id="numero" type="number" placeholder="Ex: 5" /><button
           onclick="gerarTabuada()"
         >
           Gerar tabuada
         </button>
       </div>
-      <div id="resultado" class="result">A tabuada aparecerá aqui.</div>
-      <div class="tip"></div>
+      <div id="resultado" class="resultado">A tabuada aparecerá aqui.</div>
     </main>
   </body>
+  <script>
+    function gerarTabuada() {
+      var gerar = document.getElementById("numero").value;
+      let texto_html = " <h1> Tabuada do " + gerar + " </h1> ";
+      for (let i = 1; i <= 10; i++) {
+        texto_html =
+          //texto_html + "<p>" + (gerar + "X" + i) + "=" + gerar * i + "</p>";
+
+          texto_html + `<p>${gerar} x ${i} = <b>${gerar * i}</b></p>`;
+      }
+
+      document.getElementById("resultado").innerHTML = texto_html;
+    }
+  </script>
 </html>
